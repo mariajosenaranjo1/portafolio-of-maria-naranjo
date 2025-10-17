@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--Meta datos-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Author" content="Majo">
+    <meta name="keywords" lang="es" content="portafolio,html,css,javascript">
+    <meta name="description" lang="es" content="Portafolio de Desarrollo Web de María José">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Carga de Estilos-->
+    <link rel="preload" href="/css/contacto.css" as="style" />
+    <link rel="stylesheet" href="/css/contacto.css" />
+      <link rel="preload" href="/css/common.css" as="style" />
+    <link rel="stylesheet" href="/css/common.css" />
+      <link rel="preload" href="/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="/css/normalize.css" />
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <!--Titulo de la página-->
+    <title>Contacto</title>
+</head>
+<body>
+  <header>
+ <nav class="nav-flex">
+ <a href="/index.html" class="nav-logo">
+ <img src="https://i.ibb.co/dwjHWg7g/Logo-Portafolio.png" alt="Logo-Portafolio" border="0">
+</a>
+
+<div class="nav-links-button-container" id="main-nav">
+ <ul class="nav-links">
+ <li><a href="/index.html" data-key="nav-about">Sobre Mi</a></li>
+ <li><a href="/views/proyectos.html" data-key="nav-projects">Proyectos</a></li>
+</ul>
+
+<a class="nav-button" data-key="nav-contact" href="/views/contacto.html">Contacto</a>
+ </div>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+<i class="fas fa-bars"></i>
+</button>
+
+</nav>
+</header>
+
+<br><br>
+<!-- Selección de idioma -->
+<div class="dropdown">
+  <button class="btn-idioma">ES / EN</button>
+  <div class="dropdown-content">
+    <a href="#">Español</a> 
+    <a href="#">English</a>
+  </div>
+</div>
+</div>
+<br><br> <br>
+
+<body>
+<h1 data-key="contact_title">Contáctame</h1>
+
+<div class="contact-form-container"> 
+<form action="https://formspree.io/f/xnngzkdz"
+ method="POST">
+ 
+<!-- Formulario no usa aria-label 
+ ya que el link de fromspree automaticamente los coloca,ademas 
+ de eso ese link envia a mi usuario el mensaje -->
+ 
+<label for="nombre" data-key="field_name">Nombre</label>
+<input type="text" id="nombre" name="nombre" required>
+<label for="email" data-key="field_email">Email</label>
+<input type="email" id="email" name="email" required>
+<label for="asunto" data-key="field_subject">Asunto</label>
+<input type="text" id="asunto" name="asunto" required>
+<label for="mensaje" data-key="field_message">Mensaje</label>
+<textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+<button type="submit" data-key="button_send">Enviar</button>
+</form>
+</div>
+<br><br><br>
+<br><br><br>
+<!--Botones de scroll-->
+  <button id="btnUp" class="btn-scroll btn-up">⬆</button>
+  <button id="btnDown" class="btn-scroll btn-down">⬇</button>
+
+  <!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+      <img src="https://i.ibb.co/LbfYzRF/Logo-Footer.png" alt="Logo-Footer" border="0" class="footer-logo">
+  </div>
+    <div class="footer-center">
+    <h4 data-key="footer-social">Mis redes sociales</h4>
+    <div class="social-icons">
+      <a
+              href="https://www.facebook.com/share/1BgNdyahVE/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook de María José"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a
+              href="https://wa.me/50671836062"
+              target="_blank"
+              rel="noopener"
+              aria-label="Chatear en WhatsApp con María"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+    </div>
+  </div>
+
+<!--Descarga de CV-->
+  <div class="footer-right">
+    <a href="https://www.facebook.com/share/1BgNdyahVE/" data-key="footer-cv-es" download>Descargar CV en Español aquí</a> 
+    <br>
+    <a href="https://wa.me/50671836062" data-key="footer-cv-en" download>Descargar CV en Inglés</a>
+  </div>
+<div class="footer-bottom">
+  <p data-key="footer-copy"> Copyright &copy; 2025  María José.Todos los derechos reservados</p>
+</div>
+</footer>
+<script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
+<script src="/js/common.js"></script>
+<script src="/js/translate_contacto.js"></script>
+<script src="/js/menu.js"></script>
+<script src="/js/scroll.js"></script>
+</body>
+</html>

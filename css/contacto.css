@@ -1,0 +1,115 @@
+:root{
+      --negro: #1A1A1A;       
+      --blanco: #F5F4EF;     
+      --morado:  #6A0DAD;    
+      --moradooscuro: #3A1F40;      
+    }
+
+.contact-form-container {
+    background-color: var(--moradooscuro);
+    padding: 30px 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 450px; /* Limita el ancho del formulario */
+    margin: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    color: var(--blanco);
+}
+h1 {
+    text-align: center;
+    color: var(--blanco);
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--blanco);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    background-color: var(--blanco);
+    color: var(--negro); 
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--blanco);
+    border-radius: 4px;
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho */
+    width: 100%;
+    font-size: 16px;
+}
+
+textarea {
+    resize: vertical; /* Permite redimensionar solo verticalmente */
+    min-height: 100px;
+}
+
+button[type="submit"] {
+    /* Estilo del botón "Enviar" */
+    background-color: var(--morado);
+    color: var(--blanco);
+    padding: 15px;
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--negro) 
+}
+
+/* (tablets y laptops pequeñas) */
+@media (max-width: 768px) {
+  .contact-form-container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    font-size: 15px;
+  }
+
+  button[type="submit"] {
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+
+/* 📲 Pantallas pequeñas (celulares) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+
+  .contact-form-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  button[type="submit"] {
+    font-size: 15px;
+    padding: 10px;
+  }
+}

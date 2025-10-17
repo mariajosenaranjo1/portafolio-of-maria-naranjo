@@ -1,0 +1,430 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+/* Variables de color */
+:root{
+      --negro: #1A1A1A;       
+      --blanco: #F5F4EF;     
+      --morado:  #6A0DAD;    
+      --moradooscuro: #3A1F40;      
+    }
+
+ body{
+    background-color: var(--negro);
+ }
+
+/* Contenedor principal del nav */
+
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  background: var(--blanco);
+  padding: 10px 20px;
+  position: relative;
+}
+
+/* Logo */
+.nav-logo img {
+  height: 120px;
+}
+
+.nav-links-button-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 800px;
+}
+
+/* Lista de enlaces */
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--negro);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--morado);
+}
+
+
+/* Botón contacto */
+.nav-button {
+  background-color: var(--morado);
+  color: var(--blanco);
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.nav-button:hover {
+  background-color: var(--moradooscuro);
+}
+
+/* Estilos base para el botón de la hamburguesa */
+.menu-toggle {
+    /* Ocultar por defecto en escritorio, solo visible en móvil */
+    display: none;
+    background: none;
+    border: none;
+    color: var(--morado); /* Color del icono */
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 100; /* Asegurar que esté por encima de otros elementos */
+}
+
+/* Ocultar el menú-toggle en vistas de escritorio (mayor a 768px, por ejemplo) */
+@media (max-width: 768px) {
+    /* Mostrar el botón en móvil */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Estilos del contenedor de enlaces para la vista móvil */
+    .nav-links-button-container {
+        /* Estado inicial (OCULTO) */
+        display: none; /* Se mostrará con JS */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Justo debajo del header */
+        right: 0;
+        width: 100%;
+        background-color: var(--moradooscuro); /* Fondo del menú */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        padding: 1rem 0;
+        transition: transform 0.3s ease-out; /* Transición suave */
+        z-index: 90;
+    }
+
+    /* CLASE que se añade con JavaScript para MOSTRAR el menú */
+    .nav-links-button-container.active {
+        display: flex;
+    }
+
+    /* Estilos de los enlaces dentro del menú móvil */
+    .nav-links {
+        flex-direction: column;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    .nav-links li {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .nav-links li a {
+        display: block;
+        padding: 0.8rem 1rem;
+        color: var(--blanco);
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+
+    .nav-links li a:hover {
+        background-color: var(--blanco); /* Efecto hover */
+    }
+
+    /* Estilo del botón de Contacto en el menú móvil */
+    .nav-button {
+        display: block;
+        text-align: center;
+        margin: 1rem auto 0; /* Centrar y separar del resto de enlaces */
+        padding: 0.6rem 1.5rem;
+        width: fit-content;
+        background-color: var(--morado);
+        color: var(--blanco);
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.2s;
+    }
+
+    .nav-button:hover {
+        background-color:var(--moradooscuro); /* Un morado ligeramente más claro al hacer hover */
+    }
+
+    /* Asegurar que la navegación principal (header) tenga una posición relativa 
+       para que el menú (posición absoluta) se coloque correctamente */
+    header {
+        position: relative; 
+    }
+}
+
+/* En escritorio, asegura que el menú esté siempre visible y el botón oculto */
+@media (min-width: 769px) {
+    .nav-links-button-container {
+        display: flex !important; /* Asegurar que se muestre en desktop */
+    }
+    .menu-toggle {
+        display: none;
+    }
+    /* Estilos de escritorio existentes para nav-flex, nav-links, etc. */
+}
+
+/* Contenedor del dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Botón principal */
+.btn-idioma {
+  background: transparent;     
+  border: 2px solid var(--blanco);      
+  color: var(--blanco);                 
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.6s ease;
+}
+
+/* Hover en botón */
+.btn-idioma:hover {
+  border-color: var(--morado);
+  color: var(--blanco);
+  box-shadow: 0 0 10px var(--moradooscuro);
+}
+
+/* Contenido del dropdown oculto */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: var(--morado);
+  min-width: 120px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  border-radius: 6px;
+  z-index: 1;
+  margin-top: 5px;
+  overflow: hidden;
+  text-align: left;
+}
+
+/* Opciones dentro del dropdown */
+.dropdown-content a {
+  color: var(--blanco);
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  transition: 0.5s;
+}
+
+/* Hover en opciones */
+.dropdown-content a:hover {
+  background:var(--moradooscuro);
+  color: var(--blanco);
+}
+
+/* Mostrar dropdown al hacer hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+ /* Estilos generales de los botones */
+    .btn-scroll {
+      position: fixed;
+      right: 20px;
+      padding: 12px 15px;
+      border: 1px solid    var(--blanco);
+      border-radius: 50%;
+      background:transparent;
+      color: var(--blanco);
+      cursor: pointer;
+      font-size: 14px;
+       transition: all 0.6s ease;
+    }
+
+    /* Botón arriba */
+    .btn-up {
+      bottom: 80px;
+    }
+
+    /* Botón abajo */
+    .btn-down {
+      bottom: 20px;
+    }
+
+/* FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--morado);
+  color: var(--blanco);
+  padding: 20px;
+  flex-wrap: wrap;
+  font-size: 18px;
+}
+
+.footer-left .footer-logo {
+  height: 120px; 
+}
+
+.footer-center {
+  text-align: center;
+}
+
+.footer-center p {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.social-icons a {
+  color: var(--blanco);
+  margin: 0 10px;
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.footer-right a {
+  color: var(--blanco);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.footer-right a:hover {
+  text-decoration: none;
+  color: var(--negro);
+
+}
+
+.footer-bottom {
+  background-color: var(--morado);
+  text-align: center;
+  color:  var(--blanco);
+  padding:  10px;
+  padding-right: 50px;
+  font-size: 18px;
+}
+
+/* ====== MENÚ HAMBURGUESA ====== */
+
+/* Móvil: menú hamburguesa */
+@media (max-width: 768px) {
+  .nav-flex {
+    position: relative; /* para que el menú se posicione debajo */
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-links-button-container {
+    display: none; /* oculto por defecto */
+    flex-direction: column;
+    width: 100%;
+    background-color: var(--negro);
+    position: absolute; /* posición debajo del nav */
+    top: 100%; /* justo debajo del nav */
+    left: 0;
+    padding: 0.5rem 0;
+    z-index: 10;
+  }
+
+  .nav-links-button-container.show {
+    display: flex; /* mostrar al hacer click */
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    color: var(--morado);
+  }
+
+  .nav-links li  a{
+    margin: 0.5rem 0;
+    color: var(--blanco);
+  }
+
+  .nav-button {
+    margin: 0.5rem auto;
+  }
+
+.menu-toggle {
+  display: block;
+  background: none;
+  border: none;
+  font-size: 22px; /* tamaño más pequeño */
+  cursor: pointer;
+  color: var(--negro);
+}
+
+.btn-up, 
+.btn-down{
+  visibility: hidden; /*Los botones no aparecen en móvil*/
+}
+
+.dropdown-content a {
+  color: var(--blanco);
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  transition: 0.9s;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+    .footer {
+        /* Cambia a una disposición de columna para apilar elementos */
+        flex-direction: column; 
+        text-align: center;
+        padding: 20px 10px; /* Ajusta el padding lateral */
+    }
+
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        /* Asegura que cada sección ocupe todo el ancho */
+        width: 100%; 
+        margin-bottom: 20px; /* Espacio entre secciones apiladas */
+    }
+
+    .footer-left .footer-logo {
+        /* Reduce el tamaño del logo para pantallas más pequeñas */
+        height: 120px; 
+    }
+
+    .footer-center p {
+        /* Alinea el texto del centro para que esté centrado */
+        text-align: center; 
+    }
+    
+    .social-icons {
+        /* Centra los iconos sociales */
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .footer-right a {
+        /* Centra los enlaces de descarga de CV */
+        text-align: center;
+    }
+
+    .footer-bottom {
+        /* Asegura que la sección de copyright ocupe todo el ancho y centra el texto */
+        width: 100%;
+        padding: 10px; /* Ajusta el padding */
+    }
+}

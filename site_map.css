@@ -1,0 +1,71 @@
+:root {
+  --negro: #000000;
+  --blanco: #F1F0EA;
+  --morado: #520569;
+  --moradooscuro: #291528;
+}
+
+/* Reset ligero */
+body {
+  margin: 0;
+  padding: 20px;
+  background-color: var(--blanco);
+  color: var(--moradooscuro);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Estilo del encabezado */
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: var(--morado);
+}
+
+/* Estilo de la lista */
+ul {
+  list-style-type: disc;
+  padding-left: 40px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+li {
+  margin: 15px 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Enlaces */
+a {
+  text-decoration: none;
+  color: var(--moradooscuro);
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+a:visited {
+  color: var(--morado);
+}
+
+a:hover {
+  color: var(--negro);
+  transform: scale(1.05);
+}
+
+a:focus {
+  outline: 2px solid var(--morado);
+  outline-offset: 2px;
+}
+
+/* Clases específicas */
+.sobremi {
+  font-weight: 600;
+}
+
+.proyectos {
+  font-weight: 500;
+}
+
+.contacto {
+  font-weight: 500;
+}
